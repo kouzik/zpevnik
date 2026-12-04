@@ -1,5 +1,9 @@
-%\add{17_b_klus.tex}
+\add{17_b_klus.tex}
+\add{1982.tex}
 \add{9_crimes.tex}
+\add{LAG_song.tex}
+\add{_hymny.tex}
+\add{a_horse_with_no_name.tex}
 \add{a_od_tech_casu.tex}
 \add{a_pak.tex}
 \add{a_pohadky_je_konec.tex}
@@ -10,7 +14,7 @@
 \add{alison_gross.tex}
 \add{all_I_want_for_Christmas_is_you.tex}
 \add{all_my_loving.tex}
-%\add{amazonka.tex}
+\add{amazonka.tex}
 \add{amazonka_(D).tex}
 \add{amerika.tex}
 \add{amnestie.tex}
@@ -62,6 +66,7 @@
 \add{buh_v_nas.tex}
 \add{buraky.tex}
 \add{byla_cesta_byla_uslapana.tex}
+\add{bylo_to_jisty.tex}
 \add{carodejnice_z_amesbury.tex}
 \add{carpe_diem.tex}
 \add{castle_on_the_hill.tex}
@@ -70,6 +75,7 @@
 \add{cert_vi_proc.tex}
 \add{cest_la_vie.tex}
 \add{cesta.tex}
+\add{cesta_kolem_sveta.tex}
 \add{cestou_do_jenkovic.tex}
 \add{chci_tancit.tex}
 \add{chci_ti_rict.tex}
@@ -79,8 +85,10 @@
 \add{co_kdyz.tex}
 \add{cokolada.tex}
 \add{colorado.tex}
+\add{creep.tex}
 \add{ctyri_slunce.tex}
 \add{cudzinka_v_tvojej_zemi.tex}
+\add{cukrarska.tex}
 \add{cukrarska_bossanova.tex}
 \add{cundr.tex}
 \add{dabel_a_syn.tex}
@@ -88,6 +96,7 @@
 \add{dajana.tex}
 \add{danse_macabre.tex}
 \add{darmodej.tex}
+\add{datamtuja.tex}
 \add{davno.tex}
 \add{de_nimes.tex}
 \add{dej_mi_vic_sve_lasky.tex}
@@ -97,6 +106,7 @@
 \add{desatero.tex}
 \add{dezolat.tex}
 \add{diga_diga_dou.tex}
+\add{divka_s_perlami_ve_vlasech.tex}
 \add{divokej_horskej_tymian(C).tex}
 \add{divokej_horskej_tymian.tex}
 \add{divoky_kone.tex}
@@ -123,6 +133,7 @@
 \add{fabie_pistacie.tex}
 \add{falling_slowly.tex}
 \add{franky_dlouhan.tex}
+\add{frantisek.tex}
 \add{gastrosexual.tex}
 \add{gorale.tex}
 \add{gronska_pisnicka.tex}
@@ -158,6 +169,7 @@
 \add{hrobar.tex}
 \add{hruska.tex}
 \add{hudsonsky_sify.tex}
+\add{hurt.tex}
 \add{huslicky.tex}
 \add{hvezda_na_vrbe.tex}
 \add{hvezda_na_vrbe2.tex}
@@ -171,12 +183,13 @@
 \add{ja_a_dabel.tex}
 \add{ja_budu_chodit_po_spickach.tex}
 \add{ja_chci_poezii.tex}
-%\add{ja_na_tom_delam.tex}
+\add{ja_na_tom_delam.tex}
 \add{ja_pisnicka.tex}
 \add{ja_s_tebou_zit_nebudu.tex}
 \add{jablone.tex}
 \add{jarni_tani.tex}
 \add{jaro_(fesaci).tex}
+\add{jaro_dela_pokusy.tex}
 \add{jaro_priessnitz.tex}
 \add{jasna_zprava.tex}
 \add{javor.tex}
@@ -228,6 +241,7 @@
 \add{kohout.tex}
 \add{kometa.tex}
 \add{kosilka.tex}
+\add{kostel_biohazard_mcdonald.tex}
 \add{kozel.tex}
 \add{kral_a_klaun.tex}
 \add{kratky_popis_leta.tex}
@@ -239,7 +253,6 @@
 \add{kytka.tex}
 \add{lachtani.tex}
 \add{lady_in_black.tex}
-\add{LAG_song.tex}
 \add{lajos.tex}
 \add{lano_co_k_nebi_nas_pouta.tex}
 \add{laska_a_hvezdy.tex}
@@ -251,6 +264,7 @@
 \add{lepsi_nez_almuzna.tex}
 \add{let_it_be.tex}
 \add{let_it_go.tex}
+\add{letim_hledat_svety.tex}
 \add{leto_lasky.tex}
 \add{leto_s_tebou.tex}
 \add{lilie.tex}
@@ -288,7 +302,7 @@
 \add{mezi_horami.tex}
 \add{mikymauz.tex}
 \add{milada.tex}
-%\add{mile_deti_epydemie.tex}
+\add{mile_deti_epydemie.tex}
 \add{milion_dreams.tex}
 \add{miliony_prani.tex}
 \add{miluju_a_maluju.tex}
@@ -330,6 +344,7 @@
 \add{nas_tabor.tex}
 \add{nastesti.tex}
 \add{navidenou.tex}
+\add{nazijazz.tex}
 \add{nebe_peklo_raj.tex}
 \add{nebesti_jezdci.tex}
 \add{nejlip_jim_bylo.tex}
@@ -337,7 +352,7 @@
 \add{neklid.tex}
 \add{neni_nutno.tex}
 \add{nepudem_domu.tex}
-%\add{nesem_vam_noviny_koleda.tex}
+\add{nesem_vam_noviny_koleda.tex}
 \add{netusim.tex}
 \add{nevidoma_divka.tex}
 \add{nevinna.tex}
@@ -360,10 +375,13 @@
 \add{oranzovy_expres.tex}
 \add{osma_barva_duhy.tex}
 \add{otec_abraham.tex}
+\add{otevrena_zlomenina_srdecniho_svalu.tex}
 \add{otherside.tex}
+\add{otvirakem.tex}
 \add{pacholek_a_devecka.tex}
 \add{panenka_klus.tex}
 \add{panenka_poutnici.tex}
+\add{panic.tex}
 \add{panubohu_do_oken.tex}
 \add{par_minut.tex}
 \add{pasazova_revolta.tex}
@@ -383,6 +401,7 @@
 \add{po_schodoch.tex}
 \add{pochod_marodu.tex}
 \add{pocity.tex}
+\add{pod_dubem.tex}
 \add{podivej.tex}
 \add{podvod.tex}
 \add{pohadka.tex}
@@ -414,6 +433,7 @@
 \add{promeny.tex}
 \add{prvni_signalni.tex}
 \add{pulnocni.tex}
+\add{pumped_up_kicks.tex}
 \add{pysny_janek.tex}
 \add{racci.tex}
 \add{raci_v_praci.tex}
@@ -433,6 +453,7 @@
 \add{ruze_z_papiru.tex}
 \add{ruze_z_texasu.tex}
 \add{ruzicka.tex}
+\add{ruzova_zahrada.tex}
 \add{rybnik.tex}
 \add{rychle_sipy.tex}
 \add{salome.tex}
@@ -442,6 +463,7 @@
 \add{saro.tex}
 \add{sbohem_galanecko.tex}
 \add{scarborough_fair.tex}
+\add{sci_fi_povidka.tex}
 \add{sedi_topic_u_piana.tex}
 \add{sedmikraska.tex}
 \add{sen.tex}
@@ -471,7 +493,7 @@
 \add{statistika.tex}
 \add{stiznost.tex}
 \add{strakapud.tex}
-%\add{strojvudce.tex}
+\add{strojvudce.tex}
 \add{strom.tex}
 \add{studeny_nohy.tex}
 \add{styskani.tex}
@@ -510,12 +532,16 @@
 \add{tri_kamosky_psycholozky.tex}
 \add{tri_krize.tex}
 \add{tri_orisky.tex}
+\add{tribute.tex}
 \add{trinactka.tex}
 \add{trubadurska.tex}
 \add{tu_kytaru_jsem_koupil_kvuli_tobe.tex}
 \add{tulacka_ukolebavka.tex}
 \add{tulacky_rano.tex}
 \add{tunel_jmenem_cas.tex}
+\add{ty_a_tvoja_sestra.tex}
+\add{ty_andreju.tex}
+\add{ty_hejtmane.tex}
 \add{ukolebavka_(kryl).tex}
 \add{upir.tex}
 \add{uspavanka.tex}
@@ -537,6 +563,7 @@
 \add{ve_znameni_blizencu.tex}
 \add{ved_me_dal.tex}
 \add{vedle_tebe_usinam.tex}
+\add{vedouci.tex}
 \add{velicenstvo_kat.tex}
 \add{velka_voda.tex}
 \add{velmi_nesmela.tex}
@@ -550,6 +577,7 @@
 \add{vlastovko_let.tex}
 \add{vlastovky.tex}
 \add{vodacka_holka.tex}
+\add{vrchlabi.tex}
 \add{vymyslena.tex}
 \add{vysoky_jalovec.tex}
 \add{vyvar_z_krtka.tex}
@@ -566,6 +594,7 @@
 \add{zabili_zabili.tex}
 \add{zabili_zabili2.tex}
 \add{zachrante_kone.tex}
+\add{zadarmo.tex}
 \add{zafukane.tex}
 \add{zahrada_ticha.tex}
 \add{zakon_svetlusek.tex}
@@ -578,6 +607,7 @@
 \add{zatimco_se_koupes.tex}
 \add{zatracenej_zivot.tex}
 \add{zavolejte_straze.tex}
+\add{zbyl_jsem_tu_sam.tex}
 \add{zdalo_se_ti_zdalo.tex}
 \add{zejtra_mam.tex}
 \add{zelene_francouzske_plane.tex}
@@ -585,6 +615,7 @@
 \add{zeny_muzu.tex}
 \add{zitra_rano_v_pet.tex}
 \add{zizen.tex}
+\add{zkameneli_dite.tex}
 \add{zlaty_ram.tex}
 \add{znala_panna_pana.tex}
 \add{znameni_doby.tex}
