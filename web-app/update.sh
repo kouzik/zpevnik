@@ -1,11 +1,11 @@
 #!/bin/sh
 # Pulls the repository and rebuilds the container when something changed.
 # Run as root (docker); git runs as the owner of the checkout.
-#   cron: 0 3 * * 0  /home/teslamate/zpevnik/web-app/update.sh >> /var/log/zpevnik-update.log 2>&1
+#   cron: 0 3 * * *  /home/teslamate/zpevnik/web-app/update.sh >> /var/log/zpevnik-update.log 2>&1
 #   ./update.sh --force   rebuild even without new commits
 #
 # Server checkout: partial clone with only songs/ and web-app/ (skips images and history blobs):
-#   git clone --filter=blob:none --sparse https://github.com/sanovada/Zpevnik.git ~/zpevnik
+#   git clone --filter=blob:none --sparse https://github.com/kouzik/zpevnik.git ~/zpevnik
 #   cd ~/zpevnik && git sparse-checkout set songs web-app
 # Server-only settings (ports, networks) go to web-app/docker-compose.override.yml (not in git).
 set -eu
