@@ -15,7 +15,14 @@ export function noteIndex(letter, accidental) {
   else if (accidental === "b" && letter !== "B") n -= 1; // Czech "B" already is B flat
   return (n + 12) % 12;
 }
-const shift = (letter, acc, steps) => NOTES[(noteIndex(letter, acc) + steps + 120) % 12];
+// Transposed names keep the source's accidental style (D#mi stays D#mi, Ebmi stays Ebmi).
+const SHARPS = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "B", "H"];
+const FLATS = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "B", "H"];
+const shift = (letter, acc, steps) => {
+  if (!steps) return letter + (acc || "");
+  const names = acc === "b" ? FLATS : acc === "#" ? SHARPS : NOTES;
+  return names[(noteIndex(letter, acc) + steps + 120) % 12];
+};
 
 /** Chord text -> HTML with every chord transposed and wrapped in a clickable span. */
 export function chordHtml(text, steps) {
