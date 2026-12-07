@@ -5,7 +5,7 @@ const CACHE = "zpevnik-" + VERSION;
 const DATA_CACHE = "zpevnik-data";
 const API = new URL("api/", self.registration.scope).pathname;
 const ASSETS = [
-  "./", "style.css", "app.js", "chords.js", "songs.json", "manifest.webmanifest",
+  "./", "style.css", "app.js", "chords.js", "fill.js", "songs.json", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png",
   "icons/apple-touch-icon.png", "icons/favicon-32.png",
 ];

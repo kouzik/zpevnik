@@ -1,5 +1,6 @@
 // Songbook PWA – list, search, song view with chords. No dependencies, no build step.
 import { CHORD_RE, chordHtml, parseChord, chordFrets, chordSvg, qualityLabel } from "./chords.js";
+import { canFill, fillChords } from "./fill.js";
 
 // ── Storage (localStorage can throw, e.g. in private windows) ──
 const store = {
@@ -98,6 +99,8 @@ let currentPl = null; // id of the playlist the song view / playlist view belong
 const settings = loadSettings();
 const favs = new Set((Array.isArray(store.get("favs", [])) ? store.get("favs", []) : []).filter((x) => typeof x === "string"));
 const transpose = loadTranspose();
+// songs where chords are copied into later stanzas (off by default, toggled per song)
+const fill = new Set((Array.isArray(store.get("fill", [])) ? store.get("fill", []) : []).filter((x) => typeof x === "string"));
 const saveSettings = () => store.set("settings", settings);
 
 // Playlists: readable by everyone, editable after login
@@ -337,12 +340,33 @@ function bindIndex() {
 const isBlank = (str) => !str.replace(/[\s |/:.]/g, "");
 const isChordOnly = (line) => line.every((seg) => isBlank(typeof seg === "string" ? seg : seg[1]));
 
+// fill analysis depends only on the song's blocks -> computed once per song, not on every re-render
+const fillCache = new WeakMap();
+function fillInfo(song) {
+  let info = fillCache.get(song);
+  if (!info) {
+    info = { fillable: canFill(song), blocks: null };
+    fillCache.set(song, info);
+  }
+  return info;
+}
+
 function renderSong() {
   hideChord();
   const s = current;
   const steps = transpose[s.id] || 0;
-  let html = "";
-  for (const block of s.blocks) {
+  const info = fillInfo(s);
+  const fillable = info.fillable;
+  const filled = fillable && fill.has(s.id);
+  if (filled && !info.blocks) info.blocks = fillChords(s.blocks);
+  $("#fill-btn").hidden = !fillable;
+  setPressed($("#fill-btn"), filled);
+  // chords hidden: say so, otherwise it looks like the song has none
+  const anyChord = s.blocks.some((b) => b.lines.some((l) => l.some((seg) => typeof seg !== "string")));
+  let html = !settings.chords && anyChord
+    ? `<button type="button" class="chords-hint" data-act="chords">Akordy jsou skryté · <strong>Zobrazit</strong></button>`
+    : "";
+  for (const block of filled ? info.blocks : s.blocks) {
     const first = block.lines[0];
     const hasChords = first?.some((seg) => typeof seg !== "string") && !isChordOnly(first);
     const cls = ["block", block.type, block.label ? "" : "nolabel", hasChords ? "chords" : "", block.lines.length ? "" : "ref"]
@@ -371,7 +395,7 @@ function renderLine(line, steps) {
     html += `<span class="an"><span class="c">${chordHtml(chord, steps)}</span>`
       + `<span class="w">${esc(anchor) || "​"}</span></span>${esc(text.slice(anchor.length))}`;
   }
-  return `<div class="ln${hasChord ? " ch" : ""}${chordOnly ? " chordonly" : ""}">${html}</div>`;
+  return `<div class="ln${hasChord ? " ch" : ""}${chordOnly ? " chordonly" : ""}${line.filled ? " filled" : ""}">${html}</div>`;
 }
 
 // ── Chord diagram popover ──
@@ -865,7 +889,11 @@ function toast(message, actionLabel, onAction) {
 
 const setPressed = (btn, on) => btn.setAttribute("aria-pressed", String(on));
 const updateFavsBtn = () => setPressed($("#favs-btn"), settings.onlyFavs);
-const updateChordBtn = () => setPressed($("#chords-btn"), settings.chords);
+const updateChordBtn = () => {
+  const btn = $("#chords-btn");
+  setPressed(btn, settings.chords);
+  btn.title = settings.chords ? "Akordy jsou zobrazené – skrýt" : "Akordy jsou skryté – zobrazit";
+};
 const updateSpeedBtn = () => { $("#speed-btn").textContent = `${String(settings.speed).replace(".", ",")}×`; };
 const resetListScroll = () => window.scrollTo(0, 0);
 
@@ -886,6 +914,12 @@ function onToolClick(e) {
     case "chords":
       settings.chords = !settings.chords;
       saveSettings(); updateChordBtn(); renderSong();
+      break;
+    case "fill":
+      if (fill.has(id)) fill.delete(id); else fill.add(id);
+      store.set("fill", [...fill]);
+      if (fill.has(id) && !settings.chords) { settings.chords = true; saveSettings(); updateChordBtn(); }
+      renderSong();
       break;
     case "font+":
     case "font-":
@@ -956,6 +990,7 @@ function bind() {
   });
   $(".tools").addEventListener("click", onToolClick);
   $("#song").addEventListener("click", (e) => {
+    if (e.target.closest(".chords-hint")) { onToolClick(e); return; }
     const chord = e.target.closest(".cn");
     if (chord) showChord(chord); else hideChord();
   });

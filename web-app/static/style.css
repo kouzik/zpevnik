@@ -135,6 +135,13 @@ h1 { font-size: 1.15rem; color: var(--accent); flex: 1; }
 .tools > button { background: var(--bg); }
 .tools button:active { background: var(--hover); }
 .tools button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.tools .ico { width: 20px; height: 20px; display: block; }
+#chords-btn[aria-pressed="true"] .slash { display: none; }
+.chords-hint {
+  display: block; width: 100%; margin: 0 0 14px; padding: 8px 12px; border-radius: 8px;
+  background: var(--bg); color: var(--muted); font-size: .85rem; text-align: left;
+}
+.chords-hint strong { color: var(--accent); }
 #tr { min-width: 34px; padding: 0 2px; font-variant-numeric: tabular-nums; }
 
 #song {
@@ -164,6 +171,8 @@ h1 { font-size: 1.15rem; color: var(--accent); flex: 1; }
   padding-right: .45em; white-space: nowrap;
 }
 .an > .w { display: block; }
+/* chords copied from the template stanza: positions are only approximate */
+.ln.filled .an > .c { opacity: .6; font-style: italic; }
 .nochords .an > .c { display: none; }
 .nochords .block.chords .lab { padding-top: 0; }
 .nochords .ln.chordonly { display: none; }
