@@ -49,6 +49,9 @@ html:root[data-pl-theme="elis"] {
 [data-pl-theme="elis"] .block.chorus .lab { color: var(--chord); }
 [data-pl-theme="elis"] .rows .num { color: var(--accent); font-weight: 700; }
 [data-pl-theme="elis"] .rows li { background: rgb(255 255 255 / .85); }
+[data-pl-theme="elis"] #pl-nav .btn { background: var(--brand-2); color: var(--ink); }
+/* keep the playlist arrows above the blue ring in the bottom-right corner */
+[data-pl-theme="elis"] #pl-nav { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; }
@@ -307,10 +310,9 @@ a.icon-btn { color: var(--accent); text-decoration: none; font-size: 1.2rem; }
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px;
   max-width: 820px; margin: 0 auto; padding: 0 16px calc(24px + env(safe-area-inset-bottom));
 }
-#pl-nav .btn { min-width: 0; overflow: hidden; text-overflow: ellipsis; display: block; line-height: 34px; }
-#pl-nav span { font-weight: 400; }
-#pl-prev { grid-column: 1; justify-self: start; max-width: 100%; }
-#pl-next { grid-column: 3; justify-self: end; max-width: 100%; text-align: right; }
+#pl-nav .btn { width: 44px; height: 40px; padding: 0 0 3px; font-size: 1.6rem; font-weight: 400; border-radius: 12px; }
+#pl-prev { grid-column: 1; justify-self: start; }
+#pl-next { grid-column: 3; justify-self: end; }
 #pl-pos { grid-column: 2; grid-row: 1; font-size: .8rem; text-align: center; text-decoration: none; }
 #add-pl { color: var(--accent); }
 

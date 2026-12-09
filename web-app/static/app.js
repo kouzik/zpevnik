@@ -477,14 +477,16 @@ function renderPlNav() {
   $("#pl-step-prev").disabled = !nb.prev;
   $("#pl-step-next").disabled = !nb.next;
   const base = `#/p/${encodeURIComponent(pl.id)}`;
-  const link = (el, sid) => {
+  // arrows only; the song title goes to the tooltip / screen readers
+  const link = (el, sid, label) => {
     el.hidden = !sid;
     if (!sid) return;
     el.href = `${base}/s/${encodeURIComponent(sid)}`;
-    el.querySelector("span").textContent = byId.get(sid).title;
+    el.title = `${label}: ${byId.get(sid).title}`;
+    el.setAttribute("aria-label", el.title);
   };
-  link($("#pl-prev"), ids[i - 1]);
-  link($("#pl-next"), ids[i + 1]);
+  link($("#pl-prev"), ids[i - 1], "Předchozí");
+  link($("#pl-next"), ids[i + 1], "Další");
   $("#pl-pos").href = base;
   $("#pl-pos").textContent = `${pl.name} · ${i + 1}/${ids.length}`;
 }
