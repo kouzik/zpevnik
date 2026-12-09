@@ -22,6 +22,34 @@
   color-scheme: dark;
 }
 
+/* Playlist themes – switched on by app.js (PL_THEMES) while a themed playlist or its song is open */
+/* ELIS design: brand blue #91BEE7, lilac #DD9CDF, ink #1D1D1B. Always light, even when dark mode is on. */
+html:root[data-pl-theme="elis"] {
+  --brand: #91bee7; --brand-2: #dd9cdf; --ink: #1d1d1b;
+  --accent: #3f86c9; --chord: #a94dae; --text: #1d1d1b; --muted: #6f7780;
+  --border: #e2ebf3; --bg: #ffffff; --surface: #ffffff; --hover: #eef5fc;
+  color-scheme: light;
+}
+[data-pl-theme="elis"] body {
+  /* soft rings in the corners, like the "eyes" in the ELIS logo */
+  background:
+    radial-gradient(circle at 104% 96%, transparent 0 70px, rgb(145 190 231 / .28) 71px 92px, transparent 93px),
+    radial-gradient(circle at -6% 62%, transparent 0 46px, rgb(221 156 223 / .28) 47px 62px, transparent 63px),
+    #fff;
+  background-attachment: fixed;
+}
+[data-pl-theme="elis"] .bar { background: var(--brand); border-bottom: 4px solid var(--brand-2); color: var(--ink); }
+[data-pl-theme="elis"] .bar h1, [data-pl-theme="elis"] .bar .muted, [data-pl-theme="elis"] .bar a.icon-btn,
+[data-pl-theme="elis"] .bar .icon-btn, [data-pl-theme="elis"] #fav, [data-pl-theme="elis"] #add-pl { color: var(--ink); }
+[data-pl-theme="elis"] .tools .grp, [data-pl-theme="elis"] .tools > button { background: rgb(255 255 255 / .6); }
+[data-pl-theme="elis"] .tools button:active { background: #fff; }
+[data-pl-theme="elis"] .tools button[aria-pressed="true"],
+[data-pl-theme="elis"] .btn[aria-pressed="true"], [data-pl-theme="elis"] .btn.primary { background: var(--brand-2); color: var(--ink); }
+[data-pl-theme="elis"] .search-input { background: rgb(255 255 255 / .85); border-color: transparent; }
+[data-pl-theme="elis"] .block.chorus .lab { color: var(--chord); }
+[data-pl-theme="elis"] .rows .num { color: var(--accent); font-weight: 700; }
+[data-pl-theme="elis"] .rows li { background: rgb(255 255 255 / .85); }
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; }
 body {

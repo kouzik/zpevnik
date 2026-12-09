@@ -96,6 +96,9 @@ let songs = [];
 const byId = new Map();
 let current = null;   // song shown in the song view
 let currentPl = null; // id of the playlist the song view / playlist view belongs to
+// Colour themes for individual playlists (playlist id -> theme name in style.css, [data-pl-theme])
+const PL_THEMES = { GFYnkDEi: "elis" }; // ELIS design večírek
+const PL_THEME_COLORS = { elis: "#91bee7" }; // browser toolbar colour (meta theme-color) per theme
 const settings = loadSettings();
 const favs = new Set((Array.isArray(store.get("favs", [])) ? store.get("favs", []) : []).filter((x) => typeof x === "string"));
 const transpose = loadTranspose();
@@ -868,7 +871,8 @@ function applyTheme() {
   btn.setAttribute("aria-label", THEME_LABELS[settings.theme]);
   btn.title = THEME_LABELS[settings.theme];
   const dark = settings.theme === "dark" || (settings.theme === "auto" && darkQuery.matches);
-  $('meta[name="theme-color"]').content = dark ? "#1d1d1d" : "#d4622a";
+  const plColor = PL_THEME_COLORS[root.dataset.plTheme];
+  $('meta[name="theme-color"]').content = plColor || (dark ? "#1d1d1d" : "#d4622a");
 }
 
 // ── UI wiring ──
@@ -1118,6 +1122,11 @@ function route() {
   else view = showList;
 
   if (view !== showList) pick = null;
+  const plMatch = /^#\/p\/([^/]+)/.exec(hash); // own variable: the view closures above still read `m`
+  const plTheme = plMatch ? PL_THEMES[dec(plMatch[1])] : null;
+  if (plTheme) document.documentElement.dataset.plTheme = plTheme;
+  else delete document.documentElement.dataset.plTheme;
+  applyTheme(); // browser toolbar colour follows the playlist theme
   if (!hash.includes("/s/")) wakeLock(false);
   view();
   if (!hash.includes("/s/")) window.scrollTo(0, scrollMem.get(hash) || 0);
