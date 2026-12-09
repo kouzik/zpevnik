@@ -63,8 +63,8 @@
             <button id="s-artist" class="muted" type="button" title="Další písničky interpreta"></button>
           </div>
           <span id="pl-step" class="step" hidden>
-            <button type="button" class="icon-btn" id="pl-step-prev" aria-label="Předchozí píseň v playlistu" title="Předchozí píseň v playlistu">⏮</button>
-            <button type="button" class="icon-btn" id="pl-step-next" aria-label="Další píseň v playlistu" title="Další píseň v playlistu">⏭</button>
+            <button type="button" class="icon-btn" id="pl-step-prev" aria-label="Předchozí píseň v playlistu" title="Předchozí píseň v playlistu"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+            <button type="button" class="icon-btn" id="pl-step-next" aria-label="Další píseň v playlistu" title="Další píseň v playlistu"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           </span>
           <button id="add-pl" class="icon-btn" type="button" aria-label="Přidat do playlistu" title="Přidat do playlistu" hidden>＋</button>
           <button id="fav" class="icon-btn" type="button" aria-pressed="false" aria-label="Oblíbená">☆</button>
@@ -96,16 +96,16 @@
             <button type="button" data-act="font+" aria-label="Větší písmo">A+</button>
           </div>
           <div class="grp">
-            <button type="button" data-act="scroll" id="scroll-btn" aria-pressed="false" aria-label="Automatické posouvání">▶</button>
+            <button type="button" data-act="scroll" id="scroll-btn" aria-pressed="false" aria-label="Automatické posouvání">▶︎</button>
             <button type="button" data-act="speed" id="speed-btn" aria-label="Rychlost posouvání">1×</button>
           </div>
         </div>
       </header>
       <article id="song"></article>
       <nav id="pl-nav" aria-label="Playlist" hidden>
-        <a id="pl-prev" class="btn" href="#/" data-replace>‹</a>
+        <a id="pl-prev" class="btn" href="#/" data-replace><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
         <a id="pl-pos" class="muted" href="#/p"></a>
-        <a id="pl-next" class="btn" href="#/" data-replace>›</a>
+        <a id="pl-next" class="btn" href="#/" data-replace><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </nav>
     </section>
 

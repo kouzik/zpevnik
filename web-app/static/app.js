@@ -67,7 +67,7 @@ function fold(str) {
 }
 
 // ── State (everything read from storage is validated) ──
-const THEMES = { auto: "◐", light: "☀", dark: "☾" };
+const THEMES = { auto: "◐", light: "☀\uFE0E", dark: "☾" }; // \uFE0E: text, not emoji (iOS)
 const THEME_LABELS = { auto: "Vzhled: podle systému", light: "Vzhled: světlý", dark: "Vzhled: tmavý" };
 const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2, 3, 4];
 const SCROLL_BASE = 7.7; // px per second at 1× (and 17px font)
@@ -839,7 +839,7 @@ function stopScroll() {
   cancelAnimationFrame(scrollRAF);
   scrollRAF = 0;
   setPressed($("#scroll-btn"), false);
-  $("#scroll-btn").textContent = "▶";
+  $("#scroll-btn").textContent = "▶\uFE0E"; // \uFE0E: text, not emoji (iOS)
 }
 // manual scrolling during auto-scroll takes over the position
 window.addEventListener("touchend", () => { scrollPos = window.scrollY; }, { passive: true });
